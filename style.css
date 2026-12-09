@@ -1,0 +1,400 @@
+/* =====================================================
+   Ліцей № 25 · Урок інформатики · Форма реєстрації
+   Стилі працюють з розміткою без обгорток:
+   h2, label, input, select прямо в <body>
+   ===================================================== */
+
+/* ---------- Кольори (міняйте тут) ---------- */
+:root {
+  --c1: #4f46e5;          /* індиго */
+  --c2: #9333ea;          /* фіолетовий */
+  --c3: #ec4899;          /* рожевий */
+  --c4: #06b6d4;          /* бірюзовий */
+  --text: #1e1b4b;
+  --muted: #6b7280;
+  --field: #f5f5ff;
+  --border: #e4e4f5;
+  --ok: #10b981;
+  --error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Анімований фон сторінки ---------- */
+html {
+  min-height: 100%;
+  background: linear-gradient(-45deg, var(--c1), var(--c2), var(--c3), var(--c4));
+  background-size: 400% 400%;
+  background-attachment: fixed;
+  animation: bgMove 15s ease infinite;
+}
+
+/* Велике «25» на фоні */
+html::before {
+  content: "25";
+  position: fixed;
+  right: -2vw;
+  bottom: -8vw;
+  font: 900 42vw/1 "Segoe UI", Arial, sans-serif;
+  color: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Плаваюча кольорова «пляма» */
+html::after {
+  content: "";
+  position: fixed;
+  top: 10%;
+  left: 8%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
+  animation: float 9s ease-in-out infinite;
+}
+
+/* ---------- Скляна картка форми ---------- */
+body {
+  position: relative;
+  max-width: 440px;
+  margin: 60px auto;
+  padding: 28px 38px 30px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 26px;
+  box-shadow:
+    0 30px 60px rgba(30, 27, 75, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  animation: appear 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Бейдж ліцею над заголовком */
+body::before {
+  content: "🎓 Ліцей № 25";
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(147, 51, 234, 0.4);
+}
+
+/* Підпис унизу картки */
+body::after {
+  content: "© Ліцей № 25 · Урок інформатики";
+  display: block;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- Заголовок ---------- */
+h2 {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3), var(--c1));
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+
+/* Перша літера велика, навіть якщо учні напишуть з маленької */
+h2::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---------- Підписи полів з іконками ---------- */
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #4b4870;
+}
+
+label::before {
+  display: inline-block;
+  width: 24px;
+}
+
+label[for="firstName"]::before       { content: "👤"; }
+label[for="password"]::before        { content: "🔒"; }
+label[for="confirmPassword"]::before { content: "🔁"; }
+label[for="age"]::before             { content: "🎂"; }
+label[for="email"]::before           { content: "📧"; }
+label[for="gender"]::before          { content: "⚧"; }
+
+/* ---------- Поля введення і список ---------- */
+input,
+select {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--field);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s, transform 0.2s;
+}
+
+input::placeholder {
+  color: #a5a3c4;
+}
+
+input:hover,
+select:hover {
+  border-color: #c7c2f5;
+}
+
+/* Поле, в якому стоїть курсор */
+input:focus,
+select:focus {
+  background: #fff;
+  border-color: var(--c2);
+  box-shadow: 0 0 0 5px rgba(147, 51, 234, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Неправильно заповнене (після введення) */
+input:user-invalid {
+  border-color: var(--error);
+  background: #fff5f5;
+  animation: shake 0.3s;
+}
+
+/* Правильно заповнене */
+input:user-valid {
+  border-color: var(--ok);
+  background: #f0fdf8;
+}
+
+/* Власна стрілка для списку */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%239333ea' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+}
+
+/* Прибрати стрілочки-лічильник у полі віку */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ---------- Чекбокс «Я погоджуюсь з умовами» ---------- */
+/* Підпис з галочкою всередині стає окремим блоком-рядком */
+label[for="terms"],
+label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #4b4870;
+  background: var(--field);
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+label[for="terms"]:hover,
+label:has(input[type="checkbox"]):hover {
+  border-color: #c7c2f5;
+}
+
+/* Коли галочку поставлено, блок підсвічується */
+label:has(input[type="checkbox"]:checked) {
+  border-style: solid;
+  border-color: var(--ok);
+  background: #f0fdf8;
+}
+
+/* Сама галочка */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  order: -1;                 /* квадратик стає зліва від тексту */
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 2px solid #c7c2f5;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+input[type="checkbox"]:hover {
+  border-color: var(--c2);
+}
+
+input[type="checkbox"]:focus {
+  transform: none;
+  box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.18);
+}
+
+input[type="checkbox"]:checked {
+  border-color: transparent;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11' viewBox='0 0 14 11'%3E%3Cpath d='M1.5 5.5l4 4 7-8' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 14px no-repeat,
+    linear-gradient(135deg, var(--c1), var(--c2));
+  animation: pop 0.25s ease;
+}
+
+/* Не фарбувати чекбокс у червоне/зелене, як інші поля */
+input[type="checkbox"]:user-invalid,
+input[type="checkbox"]:user-valid {
+  animation: none;
+}
+input[type="checkbox"]:user-invalid {
+  border-color: var(--error);
+  background-color: #fff5f5;
+}
+
+/* ---------- Кнопка ---------- */
+button,
+input[type="submit"] {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 28px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+  background-size: 200% auto;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(147, 51, 234, 0.35);
+  transition: background-position 0.5s, transform 0.15s, box-shadow 0.25s;
+}
+
+button:hover,
+input[type="submit"]:hover {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(147, 51, 234, 0.5);
+}
+
+button:active,
+input[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* Поки умови не прийняті, кнопка бліда */
+form:has(input[type="checkbox"]:not(:checked)) button[type="submit"] {
+  opacity: 0.55;
+  filter: grayscale(0.4);
+  box-shadow: none;
+}
+
+form:has(input[type="checkbox"]:not(:checked)) button[type="submit"]:hover {
+  transform: none;
+}
+
+/* ---------- Форма ---------- */
+form {
+  margin: 0;
+}
+
+/* Двокрапку в кінці заголовка ховаємо не CSS, а прибираємо в HTML */
+
+/* ---------- Анімації ---------- */
+@keyframes bgMove {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(40px, 60px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes shine {
+  to { background-position: 300% center; }
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.7); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
+}
+
+/* ---------- Телефони ---------- */
+@media (max-width: 480px) {
+  body {
+    margin: 16px;
+    padding: 22px 20px 24px;
+    border-radius: 20px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+
+/* Для тих, у кого вимкнені анімації в системі */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  html, html::before, html::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
